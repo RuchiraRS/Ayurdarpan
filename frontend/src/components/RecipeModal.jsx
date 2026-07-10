@@ -143,7 +143,7 @@ export default function RecipeModal({ recipe, onClose }) {
         {/* Video */}
         {videoUrl && (
           <div style={{ marginTop: "1.5rem" }}>
-            <h3 style={{ fontWeight: "600" }}>🎥 Recipe Video</h3>
+            <h3 style={{ fontWeight: "600" }}>🎥 Detailed Recipe</h3>
             <iframe
               width="100%"
               height="300"

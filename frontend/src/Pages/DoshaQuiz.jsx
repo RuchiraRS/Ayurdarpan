@@ -1,370 +1,1025 @@
+// import React, { useState } from "react";
+// import { Pie } from "react-chartjs-2";
+// import {
+//   Chart as ChartJS,
+//   ArcElement,
+//   Tooltip,
+//   Legend,
+// } from "chart.js";
+
+// ChartJS.register(ArcElement, Tooltip, Legend);
+
+// // ---------------- QUESTIONS ----------------
+// const sections = [
+//   {
+//     title: "Physical Features",
+//     questions: [
+//       {
+//         text: "Weight",
+//         options: {
+//           a: "Slim, difficult to gain",
+//           b: "Medium build",
+//           c: "Heavy build",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 1, Pitta: 1, Kapha: 1 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Face Shape",
+//         options: {
+//           a: "Long and thin",
+//           b: "Heart-shaped",
+//           c: "Round and full",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Skin",
+//         options: {
+//           a: "Dry, rough",
+//           b: "Warm, sensitive",
+//           c: "Smooth, oily",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Hair",
+//         options: {
+//           a: "Dry, brittle",
+//           b: "Thin, early greying",
+//           c: "Thick, oily",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Eyes",
+//         options: {
+//           a: "Small, dry",
+//           b: "Sharp, reddish",
+//           c: "Large, calm",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Teeth",
+//         options: {
+//           a: "Irregular",
+//           b: "Yellowish, sensitive",
+//           c: "Strong, large",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//     ],
+//   },
+
+//   {
+//     title: "Physiological",
+//     questions: [
+//       {
+//         text: "Sleep Pattern",
+//         options: {
+//           a: "Light, disturbed",
+//           b: "Moderate",
+//           c: "Deep, long",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 1, Pitta: 1, Kapha: 1 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Body Temperature",
+//         options: {
+//           a: "Cold",
+//           b: "Warm",
+//           c: "Cool/stable",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Appetite",
+//         options: {
+//           a: "Irregular",
+//           b: "Strong",
+//           c: "Moderate",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Digestion",
+//         options: {
+//           a: "Irregular",
+//           b: "Fast",
+//           c: "Slow",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Thirst",
+//         options: {
+//           a: "Variable",
+//           b: "Excessive",
+//           c: "Less",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Sweating",
+//         options: {
+//           a: "Minimal",
+//           b: "Profuse",
+//           c: "Moderate",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Bowel Movement",
+//         options: {
+//           a: "Irregular",
+//           b: "Frequent",
+//           c: "Slow",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//     ],
+//   },
+
+//   {
+//     title: "Psychological",
+//     questions: [
+//       {
+//         text: "Stress Reaction",
+//         options: {
+//           a: "Anxious",
+//           b: "Irritable",
+//           c: "Calm",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Memory",
+//         options: {
+//           a: "Quick but forgetful",
+//           b: "Average",
+//           c: "Slow but strong",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 1, Pitta: 1, Kapha: 1 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Mind Nature",
+//         options: {
+//           a: "Restless",
+//           b: "Focused",
+//           c: "Calm, stable",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Speech",
+//         options: {
+//           a: "Fast, talkative",
+//           b: "Sharp, precise",
+//           c: "Slow, steady",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Energy Level",
+//         options: {
+//           a: "Quick bursts, tired easily",
+//           b: "Moderate",
+//           c: "Slow but long-lasting",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 1, Pitta: 1, Kapha: 1 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//       {
+//         text: "Emotions",
+//         options: {
+//           a: "Fearful",
+//           b: "Aggressive",
+//           c: "Calm",
+//         },
+//         score: {
+//           a: { Vata: 2, Pitta: 0, Kapha: 0 },
+//           b: { Vata: 0, Pitta: 2, Kapha: 0 },
+//           c: { Vata: 0, Pitta: 0, Kapha: 2 },
+//         },
+//       },
+//     ],
+//   },
+// ];
+
+// // flatten questions
+// const allQuestions = sections.flatMap((sec) =>
+//   sec.questions.map((q) => ({ ...q, section: sec.title }))
+// );
+
+// // ---------------- COMPONENT ----------------
+// export default function DoshaQuiz() {
+//   const [current, setCurrent] = useState(0);
+//   const [answers, setAnswers] = useState({});
+//   const [result, setResult] = useState(null);
+
+//   const handleAnswer = (opt) => {
+//     const updated = { ...answers, [current]: opt };
+//     setAnswers(updated);
+
+//     if (current < allQuestions.length - 1) {
+//       setCurrent(current + 1);
+//     } else {
+//       calculateResult(updated);
+//     }
+//   };
+
+//   const calculateResult = (answers) => {
+//     let scores = { Vata: 0, Pitta: 0, Kapha: 0 };
+
+//     Object.keys(answers).forEach((key) => {
+//       const score = allQuestions[key].score[answers[key]];
+//       scores.Vata += score.Vata;
+//       scores.Pitta += score.Pitta;
+//       scores.Kapha += score.Kapha;
+//     });
+
+//     const total = scores.Vata + scores.Pitta + scores.Kapha;
+
+//     const percent = {
+//       Vata: ((scores.Vata / total) * 100).toFixed(1),
+//       Pitta: ((scores.Pitta / total) * 100).toFixed(1),
+//       Kapha: ((scores.Kapha / total) * 100).toFixed(1),
+//     };
+
+//     const dominant = Object.keys(percent).reduce((a, b) =>
+//       percent[a] > percent[b] ? a : b
+//     );
+
+//     setResult({ percent, dominant });
+//   };
+
+//   // ---------------- RESULT ----------------
+//   if (result) {
+//   return (
+//     <div className="container">
+//       <h1 className="title">🌿 Your Dosha Result</h1>
+
+//       <h2 className="dominant">{result.dominant} Dominant</h2>
+
+//       {["Vata", "Pitta", "Kapha"].map((d) => (
+//         <div key={d} className="barContainer">
+//           <div className="label">
+//             <span>{d}</span>
+//             <span>{result.percent[d]}%</span>
+//           </div>
+
+//           <div className="bar">
+//             <div
+//               className={`fill ${d.toLowerCase()}`}
+//               style={{ width: `${result.percent[d]}%` }}
+//             />
+//           </div>
+//         </div>
+//       ))}
+
+//       <button className="restart" onClick={() => window.location.reload()}>
+//         Retake Quiz
+//       </button>
+
+//       <style>{`
+//         .container {
+//           max-width: 500px;
+//           margin: auto;
+//           padding-top: 100px;
+//           text-align: center;
+//           font-family: 'Segoe UI', sans-serif;
+//         }
+
+//         .title {
+//           font-size: 26px;
+//           margin-bottom: 10px;
+//         }
+
+//         .dominant {
+//           font-size: 22px;
+//           color: #2e7d32;
+//           margin-bottom: 30px;
+//         }
+
+//         .barContainer {
+//           margin-bottom: 20px;
+//           text-align: left;
+//         }
+
+//         .label {
+//           display: flex;
+//           justify-content: space-between;
+//           margin-bottom: 5px;
+//           font-size: 14px;
+//         }
+
+//         .bar {
+//           height: 10px;
+//           background: #eee;
+//           border-radius: 10px;
+//           overflow: hidden;
+//         }
+
+//         .fill {
+//           height: 100%;
+//           border-radius: 10px;
+//           transition: width 0.5s ease;
+//         }
+
+//         .fill.vata {
+//           background: #8e44ad;
+//         }
+
+//         .fill.pitta {
+//           background: #e74c3c;
+//         }
+
+//         .fill.kapha {
+//           background: #27ae60;
+//         }
+
+//         .restart {
+//           margin-top: 30px;
+//           padding: 10px 20px;
+//           border: none;
+//           border-radius: 20px;
+//           background: #4caf50;
+//           color: white;
+//           cursor: pointer;
+//         }
+//       `}</style>
+//     </div>
+//   );
+// }
+
+//   // ---------------- QUIZ ----------------
+//   const q = allQuestions[current];
+
+//   return (
+//     <div className="container">
+//       <h3>{q.section}</h3>
+//       <h2>{q.text}</h2>
+
+//       {Object.entries(q.options).map(([key, val]) => (
+//         <button key={key} onClick={() => handleAnswer(key)}>
+//           {val}
+//         </button>
+//       ))}
+
+//       <p>{current + 1} / {allQuestions.length}</p>
+
+//       <style>{`
+//         .container {
+//   max-width: 500px;
+//   margin: auto;
+//   padding-top: 100px;
+//   text-align: center;
+//   font-family: 'Segoe UI', sans-serif;
+//   margin-top:100px;
+// }
+
+// button {
+//   display: block;
+//   width: 100%;
+//   margin: 10px 0;
+//   padding: 12px;
+//   border-radius: 12px;
+//   border: none;
+//   background: #f7f7f7;
+//   transition: all 0.2s ease;
+// }
+
+// button:hover {
+//   background: #e0f2f1;
+//   transform: scale(1.02);
+// }
+//         .stats {
+//           margin-top: 20px;
+//         }
+//       `}</style>
+//     </div>
+//   );
+// }
+
 import React, { useState } from "react";
 
-// ---------------------------
-// General Dosha Questions
-// ---------------------------
-const generalQuestions = [
+// ---------------- QUESTIONS ----------------
+ const sections = [
   {
-    text: "You prefer climate that is:",
-    options: { a: "Cold & dry", b: "Hot & humid", c: "Warm & damp" },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
+    title: "Physical Features",
+    questions: [
+      {
+        text: "Weight",
+        options: {
+          a: "Slim, difficult to gain",
+          b: "Medium build",
+          c: "Heavy build",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 1, Pitta: 1, Kapha: 1 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Face Shape",
+        options: {
+          a: "Long and thin",
+          b: "Heart-shaped",
+          c: "Round and full",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Skin",
+        options: {
+          a: "Dry, rough",
+          b: "Warm, sensitive",
+          c: "Smooth, oily",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Hair",
+        options: {
+          a: "Dry, brittle",
+          b: "Thin, early greying",
+          c: "Thick, oily",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Eyes",
+        options: {
+          a: "Small, dry",
+          b: "Sharp, reddish",
+          c: "Large, calm",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Teeth",
+        options: {
+          a: "Irregular",
+          b: "Yellowish, sensitive",
+          c: "Strong, large",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+    ],
   },
+
   {
-    text: "Your body frame is:",
-    options: { a: "Thin", b: "Medium", c: "Heavy" },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
+    title: "Physiological",
+    questions: [
+      {
+        text: "Sleep Pattern",
+        options: {
+          a: "Light, disturbed",
+          b: "Moderate",
+          c: "Deep, long",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 1, Pitta: 1, Kapha: 1 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Body Temperature",
+        options: {
+          a: "Cold",
+          b: "Warm",
+          c: "Cool/stable",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Appetite",
+        options: {
+          a: "Irregular",
+          b: "Strong",
+          c: "Moderate",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Digestion",
+        options: {
+          a: "Irregular",
+          b: "Fast",
+          c: "Slow",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Thirst",
+        options: {
+          a: "Variable",
+          b: "Excessive",
+          c: "Less",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Sweating",
+        options: {
+          a: "Minimal",
+          b: "Profuse",
+          c: "Moderate",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Bowel Movement",
+        options: {
+          a: "Irregular",
+          b: "Frequent",
+          c: "Slow",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+    ],
   },
+
   {
-    text: "Your digestion is usually:",
-    options: { a: "Variable", b: "Strong", c: "Slow" },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "How regular is your appetite?",
-    options: { a: "Irregular", b: "Strong", c: "Moderate" },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "Do you feel bloated or heavy after meals?",
-    options: { a: "Often", b: "Sometimes", c: "Rarely" },
-    score: { a: "Kapha", b: "Pitta", c: "Vata" },
-  },
-  {
-    text: "How regular are your bowel movements?",
-    options: { a: "Irregular", b: "Regular", c: "Sluggish" },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "Do you sweat easily or profusely?",
-    options: { a: "Yes", b: "Moderate", c: "Rarely" },
-    score: { a: "Pitta", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "Preferred type of food?",
-    options: { a: "Spicy & hot", b: "Neutral", c: "Cooling & oily" },
-    score: { a: "Pitta", b: "Vata", c: "Kapha" },
-  },
-  {
-    text: "Sleep pattern?",
-    options: { a: "Light, easily awakened", b: "Moderate", c: "Deep & long" },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "Energy levels?",
-    options: { a: "High bursts, tire quickly", b: "Stable", c: "Low, sluggish" },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "How easily do you get stressed?",
-    options: { a: "Anxious, restless", b: "Irritable, hot-tempered", c: "Calm, slow to react" },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
+    title: "Psychological",
+    questions: [
+      {
+        text: "Stress Reaction",
+        options: {
+          a: "Anxious",
+          b: "Irritable",
+          c: "Calm",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Memory",
+        options: {
+          a: "Quick but forgetful",
+          b: "Average",
+          c: "Slow but strong",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 1, Pitta: 1, Kapha: 1 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Mind Nature",
+        options: {
+          a: "Restless",
+          b: "Focused",
+          c: "Calm, stable",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Speech",
+        options: {
+          a: "Fast, talkative",
+          b: "Sharp, precise",
+          c: "Slow, steady",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Energy Level",
+        options: {
+          a: "Quick bursts, tired easily",
+          b: "Moderate",
+          c: "Slow but long-lasting",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 1, Pitta: 1, Kapha: 1 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+      {
+        text: "Emotions",
+        options: {
+          a: "Fearful",
+          b: "Aggressive",
+          c: "Calm",
+        },
+        score: {
+          a: { Vata: 2, Pitta: 0, Kapha: 0 },
+          b: { Vata: 0, Pitta: 2, Kapha: 0 },
+          c: { Vata: 0, Pitta: 0, Kapha: 2 },
+        },
+      },
+    ],
   },
 ];
 
-// ---------------------------
-// Female-Specific Questions
-// ---------------------------
-const femaleQuestions = [
-  {
-    text: "Typical menstrual flow quantity & pattern?",
-    options: { a: "Scanty/irregular flow.", b: "Heavy/early bleeding with burning.", c: "Pale/mucous discharge with clots." },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "Usual menstrual pain?",
-    options: { a: "Severe cramping/variable.", b: "Burning pain with nausea/heat.", c: "Dull, heavy pelvic pain." },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "Common premenstrual symptoms?",
-    options: { a: "Anxiety, insomnia, dryness.", b: "Irritability, breast tenderness, acne.", c: "Bloating, lethargy, water retention." },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-  {
-    text: "Skin and hair changes during cycle?",
-    options: { a: "Dryness/brittleness worsens.", b: "Breakouts, oily skin.", c: "Thick hair, oiliness, swelling." },
-    score: { a: "Vata", b: "Pitta", c: "Kapha" },
-  },
-];
+// flatten
+const allQuestions = sections.flatMap((sec) =>
+  sec.questions.map((q) => ({ ...q, section: sec.title }))
+);
 
-// ---------------------------
-// Component
-// ---------------------------
+// ---------------- COMPONENT ----------------
 export default function DoshaQuiz() {
-  const [step, setStep] = useState("start");
-  const [gender, setGender] = useState("");
-  const [age, setAge] = useState("");
-  const [questions, setQuestions] = useState([]);
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
 
-  const startQuiz = () => {
-    if (!gender || !age) {
-      alert("Please select gender and enter age to start.");
-      return;
-    }
+  const handleAnswer = (opt) => {
+    const updated = { ...answers, [current]: opt };
+    setAnswers(updated);
 
-    const quizQuestions = [...generalQuestions];
-    if (gender === "Female") quizQuestions.push(...femaleQuestions);
-    setQuestions(quizQuestions);
-    setStep("quiz");
-  };
-
-  const handleOption = (option) => {
-    setAnswers({ ...answers, [current]: option });
-    if (current < questions.length - 1) {
+    if (current < allQuestions.length - 1) {
       setCurrent(current + 1);
     } else {
-      calculateResult({ ...answers, [current]: option });
+      calculateResult(updated);
     }
   };
 
-  const calculateResult = (finalAnswers) => {
+  const calculateResult = (answers) => {
     let scores = { Vata: 0, Pitta: 0, Kapha: 0 };
-    Object.keys(finalAnswers).forEach((key) => {
-      const q = questions[key];
-      const dosha = q.score[finalAnswers[key]];
-      if (dosha) scores[dosha]++;
+
+    Object.keys(answers).forEach((key) => {
+      const score = allQuestions[key].score[answers[key]];
+      scores.Vata += score.Vata;
+      scores.Pitta += score.Pitta;
+      scores.Kapha += score.Kapha;
     });
 
-    const dominantDosha = Object.keys(scores).reduce((a, b) => (scores[a] >= scores[b] ? a : b));
-    const descriptions = {
-      Vata: "Vata Dosha: Light, dry, cold. Benefits from warm, nourishing foods.",
-      Pitta: "Pitta Dosha: Hot, sharp, intense. Benefits from cooling foods.",
-      Kapha: "Kapha Dosha: Heavy, slow, steady. Benefits from light, warm foods.",
+    const total = scores.Vata + scores.Pitta + scores.Kapha;
+
+    const percent = {
+      Vata: ((scores.Vata / total) * 100).toFixed(1),
+      Pitta: ((scores.Pitta / total) * 100).toFixed(1),
+      Kapha: ((scores.Kapha / total) * 100).toFixed(1),
     };
 
-    setResult({
-      dosha: dominantDosha,
-      description: descriptions[dominantDosha],
-      gender,
-      age,
-    });
+    const dominant = Object.keys(percent).reduce((a, b) =>
+      percent[a] > percent[b] ? a : b
+    );
+
+    setResult({ percent, dominant });
   };
 
-  // ---------------------------
-  // Result Page
-  // ---------------------------
+  // ---------------- RESULT UI ----------------
   if (result) {
-    return (
-      <div style={styles.resultContainer}>
-        <div style={styles.resultCard}>
-          <h2 style={styles.resultTitle}>🌿 Your Dominant Dosha</h2>
-          <h1 style={styles.doshaName}>{result.dosha}</h1>
-          <p style={styles.doshaDesc}>{result.description}</p>
-
-          <div style={styles.resultDetails}>
-            <p><strong>Gender:</strong> {result.gender}</p>
-            <p><strong>Age:</strong> {result.age}</p>
-          </div>
-
-          <div style={styles.doshaTips}>
-            {result.dosha === "Vata" && (
-              <ul>
-                <li>Eat warm, moist, and grounding foods.</li>
-                <li>Follow a consistent routine.</li>
-                <li>Keep yourself warm and relaxed.</li>
-              </ul>
-            )}
-            {result.dosha === "Pitta" && (
-              <ul>
-                <li>Prefer cooling foods and avoid spicy meals.</li>
-                <li>Practice calm breathing and meditation.</li>
-                <li>Stay away from excessive heat or stress.</li>
-              </ul>
-            )}
-            {result.dosha === "Kapha" && (
-              <ul>
-                <li>Stay active and eat light, warm foods.</li>
-                <li>Avoid overeating or oversleeping.</li>
-                <li>Engage in creative or stimulating activities.</li>
-              </ul>
-            )}
-          </div>
-
-          <button style={styles.restartBtn} onClick={() => window.location.reload()}>
-            🔁 Retake Quiz
-          </button>
-        </div>
-
-        <style>
-          {`
-            @keyframes fadeIn {
-              from { opacity: 0; transform: translateY(20px); }
-              to { opacity: 1; transform: translateY(0); }
-            }
-          `}
-        </style>
-      </div>
-    );
-  }
-
-  // ---------------------------
-  // Start Page
-  // ---------------------------
-  if (step === "start") {
-    return (
-      <div style={styles.container}>
-        <h2>Dosha Quiz</h2>
-        <div style={styles.card}>
-          <p>Select Gender:</p>
-          <select value={gender} onChange={(e) => setGender(e.target.value)} style={styles.select}>
-            <option value="">--Select--</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-          </select>
-
-          <p>Enter Age:</p>
-          <input
-            type="number"
-            value={age}
-            onChange={(e) => setAge(e.target.value)}
-            style={styles.input}
-            placeholder="Age in years"
-          />
-
-          <button onClick={startQuiz} style={styles.optionBtn}>Start Quiz</button>
-        </div>
-      </div>
-    );
-  }
-
-  // ---------------------------
-  // Quiz Page
-  // ---------------------------
-  const progress = ((current + 1) / questions.length) * 100;
   return (
-    <div style={styles.container}>
-      <h2>Dosha Quiz</h2>
-      <div style={styles.progressBar}>
-        <div style={{ ...styles.progress, width: `${progress}%` }} />
-      </div>
+    <div className="wrapper">
+      <div className="card resultCard">
+        <h1 className="title">🌿 Your Dosha Result</h1>
 
-      <div style={styles.card}>
-        <p>{questions[current].text}</p>
-        {Object.entries(questions[current].options).map(([key, val]) => (
-          <button
-            key={key}
-            style={styles.optionBtn}
-            onClick={() => handleOption(key)}
-          >
-            {val}
-          </button>
+        <h2 className="dominant">
+          {result.dominant} Dominant
+        </h2>
+
+        {["Vata", "Pitta", "Kapha"].map((d) => (
+          <div key={d} className="progressBlock">
+            <div className="labelRow">
+              <span className="doshaName">{d}</span>
+              <span className="percent">{result.percent[d]}%</span>
+            </div>
+
+            <div className="progressBar">
+              <div
+                className={`progressFill ${d.toLowerCase()}`}
+                style={{ width: `${result.percent[d]}%` }}
+              />
+            </div>
+          </div>
         ))}
+
+        <button className="restart" onClick={() => window.location.reload()}>
+          Retake Quiz
+        </button>
       </div>
 
-      <p>Question {current + 1} of {questions.length}</p>
+      <style>{styles}</style>
+    </div>
+  );
+}
+  // ---------------- QUIZ UI ----------------
+  const q = allQuestions[current];
+
+  return (
+    <div className="wrapper">
+      <div className="card">
+        <h4 className="section">{q.section}</h4>
+        <h2 className="question">{q.text}</h2>
+
+        <div className="options">
+          {Object.entries(q.options).map(([key, val]) => (
+            <button key={key} onClick={() => handleAnswer(key)}>
+              {val}
+            </button>
+          ))}
+        </div>
+
+        <div className="progressBar">
+          <div
+            className="progressFill"
+            style={{
+              width: `${((current + 1) / allQuestions.length) * 100}%`,
+            }}
+          />
+        </div>
+
+        <p className="counter">
+          {current + 1} / {allQuestions.length}
+        </p>
+      </div>
+
+      <style>{styles}</style>
     </div>
   );
 }
 
-// ---------------------------
-// Styles
-// ---------------------------
-const styles = {
-  container: { maxWidth: 600, margin: "auto", padding: 20, textAlign: "center" },
-  card: {
-    border: "1px solid #ddd",
-    borderRadius: 10,
-    padding: 20,
-    marginTop: 50,
-    marginBottom: 20,
-    backgroundColor: "#fff9f0",
-  },
-  optionBtn: {
-    display: "block",
-    margin: "10px auto",
-    padding: "10px 20px",
-    borderRadius: 8,
-    border: "none",
-    backgroundColor: "#4CAF50",
-    color: "#fff",
-    cursor: "pointer",
-    width: "80%",
-    fontSize: "16px",
-  },
-  progressBar: {
-    height: 10,
-    backgroundColor: "#eee",
-    borderRadius: 5,
-    marginBottom: 20,
-  },
-  progress: {
-    height: "100%",
-    backgroundColor: "#4CAF50",
-    borderRadius: 5,
-    transition: "width 0.3s",
-  },
+// ---------------- STYLES ----------------
+const styles = `
+.wrapper {
+  min-height: calc(120vh - 50px); /* adjust for navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #e8f5e9; /* soft clean background */
+}
 
-  // --- Result Page Styles ---
-  resultContainer: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    minHeight: "100vh",
-    background: "linear-gradient(135deg, #a8edea, #fed6e3)",
-    padding: 20,
-    marginTop: 50,
-  },
-  resultCard: {
-    background: "#ffffff",
-    borderRadius: 20,
-    boxShadow: "0 10px 25px rgba(0,0,0,0.15)",
-    maxWidth: 600,
-    width: "100%",
-    padding: "40px 30px",
-    textAlign: "center",
-    animation: "fadeIn 0.8s ease",
-  },
-  resultTitle: {
-    fontSize: "28px",
-    color: "#2e7d32",
-    fontWeight: "600",
-    marginBottom: "10px",
-  },
-  doshaName: {
-    fontSize: "40px",
-    fontWeight: "700",
-    color: "#4CAF50",
-    margin: "10px 0",
-  },
-  doshaDesc: {
-    fontSize: "18px",
-    color: "#555",
-    marginBottom: "20px",
-    lineHeight: "1.5",
-  },
-  resultDetails: {
-    background: "#f7fff8",
-    border: "1px solid #c8e6c9",
-    borderRadius: 10,
-    padding: "10px 20px",
-    display: "inline-block",
-    marginBottom: 20,
-  },
-  doshaTips: {
-    textAlign: "left",
-    background: "#f9fbe7",
-    borderRadius: 10,
-    padding: "15px 25px",
-    color: "#4e342e",
-    fontSize: "15px",
-    lineHeight: "1.6",
-    marginBottom: "30px",
-  },
-  restartBtn: {
-    padding: "12px 25px",
-    fontSize: "16px",
-    background: "linear-gradient(90deg, #43a047, #66bb6a)",
-    color: "#fff",
-    border: "none",
-    borderRadius: 25,
-    cursor: "pointer",
-    boxShadow: "0 4px 10px rgba(67,160,71,0.3)",
-    transition: "all 0.3s ease",
-  },
-  select: { padding: 10, fontSize: 16, margin: "10px 0", width: "50%" },
-  input: { padding: 10, fontSize: 16, margin: "10px 0", width: "50%" },
-};
+/* CARD */
+.card {
+  width: 420px;
+  padding: 32px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+/* TEXT */
+.section {
+  font-size: 13px;
+  color: #4caf50;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.question {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* OPTIONS */
+.options button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.options button:hover {
+  background: #e8f5e9;
+  border-color: #4caf50;
+  transform: scale(1.02);
+}
+
+/* CLICK EFFECT */
+.options button:active {
+  transform: scale(0.98);
+}
+
+/* PROGRESS BAR */
+.progressBar {
+  height: 8px;
+  background: #eee;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.progressFill {
+  height: 100%;
+  background: #4caf50;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* COUNTER */
+.counter {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+  .resultCard {
+  width: 420px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+.title {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.dominant {
+  font-size: 20px;
+  color: #2e7d32;
+  margin-bottom: 30px;
+}
+
+/* EACH BAR */
+.progressBlock {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* LABEL */
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.doshaName {
+  font-weight: 600;
+}
+
+.percent {
+  color: #555;
+}
+
+/* BAR */
+.progressBar {
+  height: 14px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* FILL */
+.progressFill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.6s ease;
+}
+
+/* COLORS */
+.progressFill.vata {
+  background: linear-gradient(90deg, #8e44ad, #c39bd3);
+}
+
+.progressFill.pitta {
+  background: linear-gradient(90deg, #e74c3c, #f1948a);
+}
+
+.progressFill.kapha {
+  background: linear-gradient(90deg, #27ae60, #7dcea0);
+}
+
+/* BUTTON */
+.restart {
+  margin-top: 30px;
+  padding: 12px 24px;
+  border-radius: 20px;
+  border: none;
+  background: #4caf50;
+  color: white;
+  cursor: pointer;
+}
+`;
